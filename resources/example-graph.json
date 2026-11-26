@@ -1,0 +1,43 @@
+{
+  "case_id": "example-case-two-papers",
+  "run_status": "success",
+  "note": "本文件为最小调用示例（示意输出），非正式案例结果。基于两篇公开论文的摘要构建：primary=《Attention Is All You Need》(Vaswani et al., 2017)、secondary=《BERT: Pre-training of Deep Bidirectional Transformers》(Devlin et al., 2019)。paragraph_id 为示意 JATS 段落 ID；摘录为示意，仅演示字段结构与跨篇对齐，不冒充正式案例结果。",
+  "graph": {
+    "nodes": [
+      {"id":"n001","name":"Transformer","type":"method","source_id":"primary","paragraph_id":"p1.sec1.para2","excerpt":"a new simple network architecture, the Transformer","aliases":["Transformer model"],"mentions":[{"source_id":"primary","paragraph_id":"p1.sec1.para2","excerpt":"a new simple network architecture, the Transformer"}]},
+      {"id":"n002","name":"recurrent or convolutional neural networks","type":"method","source_id":"primary","paragraph_id":"p1.sec1.para1","excerpt":"complex recurrent or convolutional neural networks","aliases":[],"mentions":[{"source_id":"primary","paragraph_id":"p1.sec1.para1","excerpt":"complex recurrent or convolutional neural networks"}]},
+      {"id":"n003","name":"BLEU","type":"metric","source_id":"primary","paragraph_id":"p1.sec1.para4","excerpt":"achieves 28.4 BLEU","aliases":[],"mentions":[{"source_id":"primary","paragraph_id":"p1.sec1.para4","excerpt":"achieves 28.4 BLEU"}]},
+      {"id":"n004","name":"WMT 2014 English-to-German translation task","type":"task","source_id":"primary","paragraph_id":"p1.sec1.para4","excerpt":"WMT 2014 English-to-German translation task","aliases":[],"mentions":[{"source_id":"primary","paragraph_id":"p1.sec1.para4","excerpt":"WMT 2014 English-to-German translation task"}]},
+      {"id":"n005","name":"Vaswani et al.","type":"researcher","source_id":"primary","paragraph_id":"p1.sec1.para2","excerpt":"We propose a new simple network architecture","aliases":[],"mentions":[{"source_id":"primary","paragraph_id":"p1.sec1.para2","excerpt":"We propose a new simple network architecture"}]},
+      {"id":"n006","name":"BERT","type":"method","source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"a new language representation model called BERT","aliases":["Bidirectional Encoder Representations from Transformers"],"mentions":[{"source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"a new language representation model called BERT"}]},
+      {"id":"n007","name":"Transformer","type":"method","source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"Bidirectional Encoder Representations from Transformers","aliases":[],"mentions":[{"source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"Bidirectional Encoder Representations from Transformers"}]},
+      {"id":"n008","name":"GLUE","type":"task","source_id":"secondary","paragraph_id":"p2.sec1.para3","excerpt":"General Language Understanding Evaluation","aliases":[],"mentions":[{"source_id":"secondary","paragraph_id":"p2.sec1.para3","excerpt":"General Language Understanding Evaluation"}]},
+      {"id":"n009","name":"SQuAD","type":"task","source_id":"secondary","paragraph_id":"p2.sec1.para3","excerpt":"Stanford Question Answering Dataset","aliases":[],"mentions":[{"source_id":"secondary","paragraph_id":"p2.sec1.para3","excerpt":"Stanford Question Answering Dataset"}]},
+      {"id":"n010","name":"Devlin et al.","type":"researcher","source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"We introduce a new language representation model","aliases":[],"mentions":[{"source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"We introduce a new language representation model"}]}
+    ],
+    "edges": [
+      {"id":"e001","source":"n001","target":"n002","relation":"outperforms","direction":"n001→n002","conditions":["two machine translation tasks"],"evidence":{"source_id":"primary","paragraph_id":"p1.sec1.para3","excerpt":"these models to be superior in quality","strength":"direct","inference":null}},
+      {"id":"e002","source":"n001","target":"n003","relation":"yields","direction":"n001→n003","conditions":["WMT 2014 English-to-German translation task"],"evidence":{"source_id":"primary","paragraph_id":"p1.sec1.para4","excerpt":"Our model achieves 28.4 BLEU","strength":"direct","inference":null}},
+      {"id":"e003","source":"n001","target":"n004","relation":"applies_to","direction":"n001→n004","conditions":[],"evidence":{"source_id":"primary","paragraph_id":"p1.sec1.para4","excerpt":"WMT 2014 English-to-German translation task","strength":"direct","inference":null}},
+      {"id":"e004","source":"n006","target":"n007","relation":"uses","direction":"n006→n007","conditions":[],"evidence":{"source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"Bidirectional Encoder Representations from Transformers","strength":"direct","inference":null}},
+      {"id":"e005","source":"n006","target":"n008","relation":"applies_to","direction":"n006→n008","conditions":[],"evidence":{"source_id":"secondary","paragraph_id":"p2.sec1.para3","excerpt":"state-of-the-art models for a wide range of tasks","strength":"indirect","inference":"BERT 论文以 GLUE 为主要评测集之一，据此推断其适用于 GLUE 任务。"}},
+      {"id":"e006","source":"n006","target":"n009","relation":"applies_to","direction":"n006→n009","conditions":[],"evidence":{"source_id":"secondary","paragraph_id":"p2.sec1.para3","excerpt":"such as question answering and language inference","strength":"indirect","inference":"SQuAD 属问答任务，据此推断 BERT 适用于 SQuAD。"}},
+      {"id":"e007","source":"n001","target":"n005","relation":"proposed_by","direction":"n001→n005","conditions":[],"evidence":{"source_id":"primary","paragraph_id":"p1.sec1.para2","excerpt":"We propose a new simple network architecture","strength":"direct","inference":null}},
+      {"id":"e008","source":"n006","target":"n010","relation":"proposed_by","direction":"n006→n010","conditions":[],"evidence":{"source_id":"secondary","paragraph_id":"p2.sec1.para1","excerpt":"We introduce a new language representation model","strength":"direct","inference":null}}
+    ],
+    "merges": [
+      {"node_a":"n001","node_b":"n007","rationale":"两篇论文中的 Transformer 均指 Vaswani et al. 提出的同一注意力架构，可合并为同一方法节点。","status":"merged"},
+      {"node_a":"n004","node_b":"n008","rationale":"WMT 2014 机器翻译任务与 GLUE 自然语言理解任务为不同 benchmark，不合并。","status":"kept_separate"}
+    ]
+  },
+  "queries": [
+    {"qid":"q1","question":"在机器翻译任务上，哪些方法优于循环/卷积模型？","result_nodes":["n001","n002"],"result_edges":["e001"],"evidence":["e001: these models to be superior in quality (primary, p1.sec1.para3)"],"unresolved":[]},
+    {"qid":"q2","question":"BERT 使用了哪些底层架构？","result_nodes":["n006","n007"],"result_edges":["e004"],"evidence":["e004: Bidirectional Encoder Representations from Transformers (secondary, p2.sec1.para1)"],"unresolved":[]},
+    {"qid":"q3","question":"两篇论文共同出现的方法实体是什么？","result_nodes":["n001","n007"],"result_edges":[],"evidence":["merge n001=n007: 同指 Vaswani et al. 提出的 Transformer"],"unresolved":["两篇论文未说明各自 Transformer 的具体实例/训练设置是否相同，故仅作方法概念合并，不合并具体模型实例"]}
+  ],
+  "boundary": {
+    "not_reported": ["两篇摘要均未报告具体模型实例的训练数据细节", "未报告跨论文是否使用相同数据集/实验条件"],
+    "unverified": [],
+    "conflicting": []
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Knowledge graph output contract",
+  "type": "object",
+  "required": ["case_id", "graph", "queries", "boundary", "run_status"],
+  "properties": {
+    "case_id": {"type": "string"},
+    "run_status": {"type": "string", "enum": ["success", "partial", "unable"]},
+    "graph": {
+      "type": "object",
+      "required": ["nodes", "edges"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "type", "source_id", "paragraph_id", "excerpt"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^n[0-9]{3,}$"},
+              "name": {"type": "string", "description": "实体逐字表述"},
+              "type": {"type": "string", "enum": ["researcher", "material", "method", "task", "metric", "conclusion"]},
+              "source_id": {"type": "string", "enum": ["primary", "secondary"], "description": "所属论文"},
+              "paragraph_id": {"type": "string", "description": "JATS 段落 ID，禁止页码"},
+              "excerpt": {"type": "string", "minLength": 12, "maxLength": 80},
+              "aliases": {"type": "array", "items": {"type": "string"}},
+              "mentions": {
+                "type": "array",
+                "items": {"type": "object", "required": ["source_id", "paragraph_id", "excerpt"],
+                          "properties": {"source_id": {"type": "string"}, "paragraph_id": {"type": "string"}, "excerpt": {"type": "string"}}}
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "source", "target", "relation", "direction", "evidence"],
+            "properties": {
+              "id": {"type": "string", "pattern": "^e[0-9]{3,}$"},
+              "source": {"type": "string", "description": "节点 id"},
+              "target": {"type": "string", "description": "节点 id"},
+              "relation": {"type": "string", "description": "受控词表关系"},
+              "direction": {"type": "string", "description": "source→target 的语义方向"},
+              "conditions": {"type": "array", "items": {"type": "string"}},
+              "evidence": {"type": "object", "required": ["source_id", "paragraph_id", "excerpt", "strength"],
+                           "properties": {"source_id": {"type": "string"}, "paragraph_id": {"type": "string"}, "excerpt": {"type": "string"}, "strength": {"type": "string", "enum": ["direct", "indirect"]}, "inference": {"type": ["string", "null"]}}}
+            }
+          }
+        },
+        "merges": {
+          "type": "array",
+          "items": {"type": "object", "required": ["node_a", "node_b", "rationale", "status"],
+                    "properties": {"node_a": {"type": "string"}, "node_b": {"type": "string"}, "rationale": {"type": "string"}, "status": {"type": "string", "enum": ["merged", "kept_separate"]}}}
+        }
+      }
+    },
+    "queries": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "object", "required": ["qid", "question", "result_nodes", "result_edges", "evidence"],
+                "properties": {"qid": {"type": "string"}, "question": {"type": "string"}, "result_nodes": {"type": "array", "items": {"type": "string"}}, "result_edges": {"type": "array", "items": {"type": "string"}}, "evidence": {"type": "array", "items": {"type": "string"}}, "unresolved": {"type": "array", "items": {"type": "string"}}}}
+    },
+    "boundary": {
+      "type": "object",
+      "properties": {
+        "not_reported": {"type": "array", "items": {"type": "string"}},
+        "unverified": {"type": "array", "items": {"type": "string"}},
+        "conflicting": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
